@@ -1,7 +1,7 @@
 name: Checks
 
-# Lint, validate and scan the Terraform, the scripts and this workflow, using the shared workflows in
-# kerim-kilic/ci-workflows. No cloud credentials: nothing is planned or applied.
+# Lint, validate and scan the Terraform, the scripts and this workflow, and scan the history for secrets, using the
+# shared workflows in kerim-kilic/ci-workflows. No cloud credentials: nothing is planned or applied.
 # No path filters, so every check reports on every pull request and can be required on main.
 on:
   pull_request:
@@ -16,9 +16,12 @@ concurrency:
 
 jobs:
   terraform:
-    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@490fd709c6184052857dc44ed4b8d7b6171ee0a9 # v1.1.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
 
   repo:
-    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@490fd709c6184052857dc44ed4b8d7b6171ee0a9 # v1.1.0
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
     with:
       shellcheck-paths: scripts/*.sh
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
